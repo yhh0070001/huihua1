@@ -1,0 +1,373 @@
+/* ============================================================
+   Login Page — Liquid Glass
+   ============================================================ */
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* 不设实底色，让全局背景图（z-index:2）透出来 */
+  background: transparent;
+  transition: background 0.6s var(--ease-glass);
+}
+
+.themeToggleWrap {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Aurora background ---- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb1 {
+  position: absolute;
+  width: 75vw;
+  height: 75vw;
+  top: -25%;
+  left: -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--orb-1) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: orbDrift 22s ease-in-out infinite alternate;
+  transition: background 0.8s var(--ease-glass);
+}
+
+.orb2 {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  bottom: -20%;
+  right: -15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--orb-2) 0%, transparent 70%);
+  filter: blur(70px);
+  animation: orbDrift 28s ease-in-out infinite alternate-reverse;
+  transition: background 0.8s var(--ease-glass);
+}
+
+.orb3 {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--orb-3) 0%, transparent 65%);
+  filter: blur(60px);
+  animation: orbDrift 18s ease-in-out infinite alternate;
+  animation-delay: -8s;
+  transition: background 0.8s var(--ease-glass);
+}
+
+@keyframes orbDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(3%, 4%) scale(1.06); }
+  66%  { transform: translate(-4%, 2%) scale(0.96); }
+  100% { transform: translate(2%, -5%) scale(1.04); }
+}
+
+/* Noise texture overlay */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ---- Card ---- */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  padding: 40px 36px 32px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 24px;
+  box-shadow: var(--shadow-float);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out,
+              background 0.6s var(--ease-glass), border-color 0.6s var(--ease-glass);
+  will-change: transform;
+}
+
+/* Top shine line */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  border-radius: 1px;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logoMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(200, 200, 200, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  margin-bottom: 16px;
+  font-size: 26px;
+}
+
+.title {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  margin: 0 0 6px !important;
+  background: linear-gradient(135deg, var(--accent-1) 20%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  line-height: 1.2 !important;
+  transition: background 0.6s var(--ease-glass);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Form ---- */
+.formItem {
+  margin-bottom: 16px !important;
+}
+
+.input {
+  font-size: 14px !important;
+}
+
+/* ---- Frosted-glass inputs (login/register card only) ---- */
+
+/* Outer wrapper — the visible frosted box */
+.card :global(.ant-input-affix-wrapper) {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px !important;
+  padding: 0 14px !important;
+  height: 48px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+              0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  transition: all 0.25s var(--ease-glass) !important;
+}
+
+/* Inner input — transparent, no border, no extra box */
+.card :global(.ant-input-affix-wrapper) :global(.ant-input) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 6px !important;
+  height: auto !important;
+  color: var(--text-primary) !important;
+}
+
+/* Standalone input (no prefix/suffix) */
+.card :global(.ant-input):not(:global(.ant-input-affix-wrapper) :global(.ant-input)) {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px !important;
+  padding: 0 14px !important;
+  height: 48px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+              0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  transition: all 0.25s var(--ease-glass) !important;
+}
+
+/* Hover */
+.card :global(.ant-input-affix-wrapper):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20),
+              0 4px 12px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Focus */
+.card :global(.ant-input-affix-wrapper-focused),
+.card :global(.ant-input-affix-wrapper):focus-within {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.50) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25),
+              0 0 0 3px rgba(255, 255, 255, 0.10),
+              0 4px 16px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Prefix / suffix icons */
+.card :global(.ant-input-prefix),
+.card :global(.ant-input-suffix) {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* ---- Light theme ---- */
+:global([data-theme="light"]) .card :global(.ant-input-affix-wrapper) {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90),
+              0 2px 8px rgba(99, 102, 241, 0.10) !important;
+}
+
+:global([data-theme="light"]) .card :global(.ant-input-affix-wrapper) :global(.ant-input) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:global([data-theme="light"]) .card :global(.ant-input-affix-wrapper):hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+              0 4px 12px rgba(99, 102, 241, 0.14) !important;
+}
+
+:global([data-theme="light"]) .card :global(.ant-input-affix-wrapper-focused),
+:global([data-theme="light"]) .card :global(.ant-input-affix-wrapper):focus-within {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(99, 102, 241, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+              0 0 0 3px rgba(99, 102, 241, 0.12),
+              0 4px 16px rgba(99, 102, 241, 0.18) !important;
+}
+
+:global([data-theme="light"]) .card :global(.ant-input-prefix),
+:global([data-theme="light"]) .card :global(.ant-input-suffix) {
+  color: rgba(99, 102, 241, 0.55) !important;
+}
+
+/* ---- Submit button ---- */
+.submitBtn {
+  height: 46px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2)) !important;
+  border: none !important;
+  color: var(--bg-elevated) !important;
+  box-shadow: 0 4px 20px var(--accent-glow) !important;
+  transition: all 0.25s var(--ease-glass), background 0.6s var(--ease-glass) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.submitBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(200, 200, 200, 0.25) !important;
+}
+
+.submitBtn:active {
+  transform: translateY(0) !important;
+}
+
+/* ---- Divider ---- */
+.divider {
+  border-color: var(--glass-border) !important;
+  margin: 20px 0 16px !important;
+  transition: border-color 0.6s var(--ease-glass);
+}
+
+/* ---- Footer link ---- */
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.link {
+  color: var(--text-accent) !important;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: #ffffff !important;
+}
+
+/* ---- Floating particles ---- */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-2);
+  opacity: 0.4;
+  animation: particleFloat linear infinite;
+  transition: background 0.6s var(--ease-glass);
+}
+
+.particle:nth-child(1)  { width: 2px; height: 2px; left: 12%; animation-duration: 14s; animation-delay: 0s; }
+.particle:nth-child(2)  { width: 3px; height: 3px; left: 28%; animation-duration: 18s; animation-delay: -4s; }
+.particle:nth-child(3)  { width: 2px; height: 2px; left: 45%; animation-duration: 12s; animation-delay: -8s; }
+.particle:nth-child(4)  { width: 2px; height: 2px; left: 62%; animation-duration: 20s; animation-delay: -2s; }
+.particle:nth-child(5)  { width: 3px; height: 3px; left: 78%; animation-duration: 16s; animation-delay: -6s; }
+.particle:nth-child(6)  { width: 2px; height: 2px; left: 90%; animation-duration: 22s; animation-delay: -10s; }
+
+@keyframes particleFloat {
+  0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
+  5%   { opacity: 0.7; }
+  95%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 24px 28px;
+  }
+  .title {
+    font-size: 22px !important;
+  }
+}
